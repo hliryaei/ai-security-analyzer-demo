@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Security Analyzer</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-demo="true">
+
+  <!-- Left brand bar -->
+  <aside class="sidebrand">
+    <div class="sidebrand-inner">
+      <div class="sidebrand-mark">UT3</div>
+      <div class="sidebrand-text">Hossein Liryaei</div>
+    </div>
+  </aside>
+
+  <!-- HERO (full screen) -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-kicker">Welcome</p>
+      <h1 class="hero-title">AI SECURITY</h1>
+      <p class="hero-subtitle">ANALYZER TOOL</p>
+
+      <div class="hero-quote">
+        <p>TRYING TO BE PERFECT.</p>
+        <p>IN NON-PERFECT WORLD</p>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn-outline" id="goAnalyzer">GET INSIDE</button>
+      </div>
+    </div>
+
+    <button class="scroll-cue" id="goAnalyzer2" aria-label="Scroll to analyzer">
+      <span class="chev">⌄</span>
+    </button>
+  </section>
+
+  <!-- ANALYZER SECTION -->
+  <section class="analyzer" id="analyzer">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-dot"></div>
+        <div>
+          <div class="topbar-title">AI Security Analyzer</div>
+          <div class="topbar-sub">FastAPI • DNS / WHOIS / HTTP • Gemini AI • OWASP Mapping</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn-ghost" id="backToTop">Back to top ↑</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <p class="muted" role="note">Offline portfolio demo. Results below are synthetic examples; no real target is scanned and no AI API is called.</p>
+      <div class="search-row">
+        <input id="domainInput" type="text" value="example.com" readonly aria-label="Sample target" />
+        <button id="analyzeBtn" class="btn-solid">Load sample</button>
+        <span id="loader" class="loader" style="display:none;"></span>
+      </div>
+
+      <div id="status" class="status"></div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Risk Score</h3>
+          <div class="row">
+            <span id="riskBadge" class="risk-badge">–</span>
+            <span id="riskValue" class="muted"></span>
+          </div>
+          <ul id="riskReasons" class="list"></ul>
+        </div>
+
+        <div class="card">
+          <h3>OWASP Top 10 (2025)</h3>
+          <ul id="owaspList" class="owasp"></ul>
+        </div>
+
+        <div class="card">
+          <h3>HTTP Security Headers</h3>
+          <ul class="sec-list">
+            <li>HSTS <span id="secHsts" class="sec-flag">–</span></li>
+            <li>CSP <span id="secCsp" class="sec-flag">–</span></li>
+            <li>X-Frame-Options <span id="secXfo" class="sec-flag">–</span></li>
+            <li>X-Content-Type-Options <span id="secXcto" class="sec-flag">–</span></li>
+            <li>Referrer-Policy <span id="secRef" class="sec-flag">–</span></li>
+            <li>Permissions-Policy <span id="secPerm" class="sec-flag">–</span></li>
+          </ul>
+          <p class="muted" id="secMissing">No data yet.</p>
+        </div>
+
+        <div class="card">
+          <h3>Port Scan</h3>
+          <ul id="portList" class="list"></ul>
+        </div>
+
+        <div class="card">
+          <h3>AI Security Report</h3>
+          <h4>Summary</h4>
+          <pre id="aiSummary">–</pre>
+
+          <h4>Risks</h4>
+          <ul id="aiRisks" class="list"><li>–</li></ul>
+
+          <h4>Recommendations</h4>
+          <ul id="aiRecommendations" class="list"><li>–</li></ul>
+
+          <details>
+            <summary class="muted">Raw AI response</summary>
+            <pre id="aiRaw">–</pre>
+          </details>
+        </div>
+
+        <div class="card">
+          <h3>Tech Stack</h3>
+          <p><b>CDN:</b> <span id="tsCdn">–</span></p>
+          <p><b>WAF:</b> <span id="tsWaf">–</span></p>
+          <p><b>Web server:</b> <span id="tsServer">–</span></p>
+          <p><b>CMS:</b> <span id="tsCms">–</span></p>
+          <p><b>Frontend:</b> <span id="tsFe">–</span></p>
+          <p><b>Backend hint:</b> <span id="tsBe">–</span></p>
+          <p><b>Confidence:</b> <span id="tsConf">–</span></p>
+
+          <h4>Evidence</h4>
+          <ul id="tsEvidence" class="list"><li>–</li></ul>
+        </div>
+
+        <div class="card">
+          <h3>DNS</h3>
+          <pre id="dnsOutput">–</pre>
+        </div>
+
+        <div class="card">
+          <h3>WHOIS</h3>
+          <pre id="whoisOutput">–</pre>
+        </div>
+
+        <div class="card">
+          <h3>HTTP</h3>
+          <pre id="httpOutput">–</pre>
+        </div>
+
+        <div class="card full">
+          <h3>Full Raw JSON</h3>
+          <pre id="rawOutput">–</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="./app.js"></script>
+</body>
+</html>

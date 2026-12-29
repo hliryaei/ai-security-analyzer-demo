@@ -1,0 +1,148 @@
+{
+  "target": "example.com",
+  "demo": true,
+  "disclaimer": "Synthetic example for portfolio demonstration; no real scan has been performed.",
+  "dns": {
+    "domain": "example.com",
+    "records": [
+      {
+        "type": "A",
+        "values": [
+          "192.0.2.10"
+        ]
+      },
+      {
+        "type": "MX",
+        "values": [
+          "10 mail.example.com."
+        ]
+      }
+    ],
+    "error": null
+  },
+  "whois": {
+    "data": {
+      "domain_name": "example.com",
+      "registrar": "Illustrative registrar (not real WHOIS data)"
+    },
+    "error": null
+  },
+  "http": {
+    "url": "https://example.com",
+    "status_code": 200,
+    "headers": {
+      "server": "nginx",
+      "content-type": "text/html",
+      "strict-transport-security": "max-age=31536000",
+      "x-frame-options": "DENY",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin"
+    },
+    "error": null,
+    "security": {
+      "has_hsts": true,
+      "has_csp": false,
+      "has_x_frame_options": true,
+      "has_x_content_type_options": true,
+      "has_referrer_policy": true,
+      "has_permissions_policy": false,
+      "missing_headers": [
+        "Content-Security-Policy",
+        "Permissions-Policy"
+      ],
+      "raw_values": {
+        "strict-transport-security": "max-age=31536000",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin"
+      }
+    }
+  },
+  "port_scan": {
+    "target": "example.com",
+    "ip": "192.0.2.10",
+    "ports": [
+      {
+        "port": 80,
+        "is_open": true,
+        "service": "http"
+      },
+      {
+        "port": 443,
+        "is_open": true,
+        "service": "https"
+      },
+      {
+        "port": 22,
+        "is_open": false,
+        "service": "ssh"
+      },
+      {
+        "port": 3306,
+        "is_open": false,
+        "service": "mysql"
+      }
+    ],
+    "error": null
+  },
+  "risk_score": {
+    "level": "LOW",
+    "score": 15,
+    "reasons": [
+      "Missing Content-Security-Policy (CSP).",
+      "Missing Permissions-Policy."
+    ]
+  },
+  "tech_stack": {
+    "web_server": "nginx",
+    "cdn": null,
+    "waf_detected": false,
+    "cms": null,
+    "frontend_framework": null,
+    "backend_hint": null,
+    "confidence": "medium",
+    "evidence": [
+      "Illustrative Server: nginx header."
+    ]
+  },
+  "owasp": {
+    "version": "2025",
+    "findings": [
+      {
+        "id": "A02",
+        "name": "Security Misconfiguration",
+        "severity": "medium",
+        "finding_type": "POTENTIAL",
+        "confidence": "medium",
+        "evidence": [
+          "Sample policy headers are absent."
+        ],
+        "recommendation": "Review response security headers and add appropriate policies."
+      },
+      {
+        "id": "A05",
+        "name": "Injection",
+        "severity": "medium",
+        "finding_type": "POTENTIAL",
+        "confidence": "medium",
+        "evidence": [
+          "Sample CSP header is absent; this does not demonstrate an injection vulnerability."
+        ],
+        "recommendation": "Review CSP and application input handling."
+      }
+    ]
+  },
+  "ai_report": {
+    "model": null,
+    "summary": "Illustrative report only: the sample checks suggest reviewing two missing security headers. These signals do not prove a vulnerability or establish overall security.",
+    "risks": [
+      "The sample lacks CSP.",
+      "The sample lacks Permissions-Policy."
+    ],
+    "recommendations": [
+      "Review a suitable CSP for the application.",
+      "Set a Permissions-Policy appropriate to the browser features required."
+    ],
+    "raw_response": null
+  }
+}
